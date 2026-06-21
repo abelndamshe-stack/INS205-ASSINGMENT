@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abel Nannim Ndamshe's INS205 ASSIGNMENT</title>
+
+  <style>
+    /*Delete all default styles from the page */
+    *{
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Box sizing rules */
+    *{
+      box-sizing: border-box;
+    }
+
+    /* Set core body defaults */
+    body {
+      font-family: 'Arial';
+      font-size: 1rem;
+      min-height: 100vh;
+      line-height: 1.5;
+      background-color: #002B36;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      background-color: #fdf6e3;
+      color: #333;
+      padding: 2rem;
+    }
+
+    .container h1 {
+      text-align: center;
+      color: #002B36;
+      font-size: 2.5rem;
+      border-bottom: 5px solid #002B36;
+      margin-block-end: 2rem;
+    }
+
+    section {
+      box-shadow: 0 4px 6px  rgba(0, 0, 0, 0.15);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+    }
+
+    /* since all h2 elements have the same styles i decided to combine them */
+    .profile-details h2,
+    .page-details h2,
+    .contact-me h2 {
+      color: #002B36;
+      font-weight: 300;
+      border-bottom: 1px solid #002B36;
+      margin-bottom: 1rem;
+    }
+
+    .btn-email {
+      text-decoration: none;
+      display: inline-block;
+      background-color: #002B36;
+      color: white;
+      padding: 12px 24px;
+      font-weight: bold;
+      border-radius: 5px;
+      transition : 0.3s ease;
+      margin-top: 1rem;
+    }
+
+    /* add some hover effect on the button */
+    .btn-email:hover {
+      background-color: #1a365d;
+    }
+  
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>My Academic profile</h1>
+
+    <section class="profile-details">
+      <h2>About Me</h2>
+      <p> <strong>Full Name:</strong> Abel Nannim Ndamshe</p>
+      <p><strong>Department:</strong> Computer Science</p>
+      <p> <strong>Matriculation Number:</strong>UJ/2024/NS/0073</p>
+    </section>
+
+    <section class="page-details">
+      <h2>About This Page & course</h2>
+      <p>
+        This is a static profile web page which was developed to demonstrate foundamental frontend skills, focusing on semantic HTML5 document structure and a clean layout design using embedded CSS.It serves as a practical assesment to showcase standard web design principles, structured content seperation, and client-slide scripting
+      </p>
+      <p>
+        The project directly fulfills the requirements for <strong>INS205: Application Design and Development</strong>, highlighting the practical application of core web technologies in building accessible, well-structured user interfaces.
+      </p>
+    </section>
+
+    <section class="contact-me">
+      <h2>Get In Touch</h2>
+      <p>You can contact me by clicking on the button below</p>
+      <a href="mailto:2024ns0073@unijos.edu.ng" class="btn-email" id="send-btn">Send Email</a>
+    </section>
+
+  </div>
+
+
+ <script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2024/NS/0073"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+	/* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+</body>
+</html>
